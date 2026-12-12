@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda XP - Tecnología</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ============ PANTALLA DE INGRESO ============ -->
+    <main id="pantalla-ingreso" class="ingreso">
+        <section class="ingreso-tarjeta">
+
+            <div class="ingreso-marca">
+                <div class="logo logo-grande">XP</div>
+                <h1>TIENDA XP</h1>
+                <p>Tu tienda de tecnología en Honduras.</p>
+                <ul>
+                    <li>🚚 Envío gratis desde L 1,500</li>
+                    <li>🏷️ L 100 de descuento desde L 1,000</li>
+                    <li>🧾 Factura lista para imprimir</li>
+                </ul>
+            </div>
+
+            <form class="ingreso-form" id="form-registro" novalidate>
+                <h2>Crear cuenta</h2>
+                <p class="sub">Regístrate para comenzar a comprar.</p>
+
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" type="email" placeholder="tucorreo@gmail.com" autocomplete="email">
+
+                <label for="contrasena">Contraseña</label>
+                <div class="campo-clave">
+                    <input id="contrasena" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+                    <button type="button" id="ver-clave" class="ojo" aria-label="Mostrar contraseña">👁</button>
+                </div>
+
+                <button type="submit" class="btn btn-dorado btn-ancho">Registrarme</button>
+
+                <p id="mensaje" class="mensaje" role="status"></p>
+            </form>
+
+        </section>
+    </main>
+
+    <!-- ============ TIENDA ============ -->
+    <div id="tienda" hidden>
+
+        <header class="barra no-print">
+            <div class="barra-interior">
+                <a class="marca" href="#catalogo" data-ir="catalogo">
+                    <span class="logo">XP</span>
+                    <span class="marca-texto">TIENDA XP</span>
+                </a>
+
+                <nav class="pestanas" aria-label="Secciones">
+                    <button class="pestana activa" data-ir="catalogo">🛍️ Catálogo</button>
+                    <button class="pestana" data-ir="carrito">🛒 Mi carrito <span id="contador" class="contador" hidden>0</span></button>
+                    <button class="pestana" data-ir="ayuda">💬 Información</button>
+                </nav>
+
+                <button id="salir" class="btn btn-borde btn-chico">Salir</button>
+            </div>
+        </header>
+
+        <main class="contenido">
+
+            <!-- ===== CATÁLOGO ===== -->
+            <section id="vista-catalogo" class="vista">
+
+                <div class="portada">
+                    <div>
+                        <span class="etiqueta">¡Nuevos productos!</span>
+                        <h1>¡Bienvenido a Tienda XP!</h1>
+                        <p>Encuentra los mejores productos tecnológicos.</p>
+                    </div>
+                    <div class="portada-datos">
+                        <div><strong>L 100</strong><span>de descuento desde L 1,000</span></div>
+                        <div><strong>Gratis</strong><span>envío desde L 1,500</span></div>
+                    </div>
+                </div>
+
+                <div class="herramientas">
+                    <h2>Nuestro catálogo</h2>
+                    <input id="buscador" type="search" placeholder="🔍 Buscar producto...">
+                </div>
+
+                <div id="filtros" class="filtros"></div>
+
+                <div id="productos" class="productos"></div>
+                <p id="sin-resultados" class="vacio" hidden>No encontramos productos con esa búsqueda.</p>
+            </section>
+
+            <!-- ===== CARRITO ===== -->
+            <section id="vista-carrito" class="vista" hidden>
+                <h2 class="titulo-vista">🛒 Mi carrito</h2>
+
+                <div class="carrito-grid">
+
+                    <div class="panel">
+                        <div id="lista-carrito"></div>
+
+                        <div id="carrito-vacio" class="vacio">
+                            <div class="vacio-icono">🛒</div>
+                            <p>Tu carrito está vacío.</p>
+                            <button class="btn btn-dorado" data-ir="catalogo">Ver productos</button>
+                        </div>
+                    </div>
+
+                    <aside class="panel resumen">
+                        <h3>Resumen de compra</h3>
+
+                        <div id="total" class="total-lineas">
+                            <div><span>Subtotal</span><span>L 0.00</span></div>
+                            <div><span>Descuento</span><span>L 0.00</span></div>
+                            <div><span>Envío</span><span>L 0.00</span></div>
+                            <div class="total-final"><span>Total</span><span>L 0.00</span></div>
+                        </div>
+
+                        <div class="progreso-envio">
+                            <p id="texto-envio"></p>
+                            <div class="barra-progreso"><div id="relleno-envio"></div></div>
+                        </div>
+
+                        <button id="btn-finalizar" class="btn btn-dorado btn-ancho">Finalizar compra e imprimir factura</button>
+                        <button id="btn-vaciar" class="btn btn-borde btn-ancho">Vaciar carrito</button>
+                    </aside>
+
+                </div>
+            </section>
+
+            <!-- ===== INFORMACIÓN ===== -->
+            <section id="vista-ayuda" class="vista" hidden>
+                <h2 class="titulo-vista">💬 Información</h2>
+
+                <div class="info-grid">
+                    <article class="panel info">
+                        <div class="info-icono">🏷️</div>
+                        <h3>Descuentos</h3>
+                        <p>En compras desde <strong>L 1,000</strong> recibes <strong>L 100</strong> de descuento automáticamente.</p>
+                    </article>
+                    <article class="panel info">
+                        <div class="info-icono">🚚</div>
+                        <h3>Envíos</h3>
+                        <p>El envío cuesta <strong>L 100</strong> y es <strong>gratis</strong> en compras desde <strong>L 1,500</strong>.</p>
+                    </article>
+                    <article class="panel info">
+                        <div class="info-icono">🧾</div>
+                        <h3>Factura</h3>
+                        <p>Al finalizar tu compra se genera tu factura y puedes imprimirla o guardarla en PDF.</p>
+                    </article>
+                    <article class="panel info">
+                        <div class="info-icono">🔒</div>
+                        <h3>Compra segura</h3>
+                        <p>Tus datos se validan al registrarte: correo válido y contraseña de mínimo 8 caracteres.</p>
+                    </article>
+                </div>
+
+                <div class="panel preguntas">
+                    <h3>Preguntas frecuentes</h3>
+                    <details>
+                        <summary>¿Cómo agrego productos al carrito?</summary>
+                        <p>Entra a <em>Catálogo</em> y presiona “Agregar al carrito”. Puedes cambiar la cantidad desde <em>Mi carrito</em>.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cómo imprimo mi factura?</summary>
+                        <p>En <em>Mi carrito</em> presiona “Finalizar compra e imprimir factura”. Se abrirá la factura y el diálogo de impresión.</p>
+                    </details>
+                    <details>
+                        <summary>¿Puedo quitar un producto?</summary>
+                        <p>Sí, desde <em>Mi carrito</em> usa el botón “Eliminar” o baja la cantidad con el botón “−”.</p>
+                    </details>
+                </div>
+            </section>
+
+            <!-- ===== FACTURA ===== -->
+            <section id="vista-factura" class="vista" hidden>
+                <div class="acciones-factura no-print">
+                    <button id="btn-imprimir" class="btn btn-dorado">🖨️ Imprimir factura</button>
+                    <button id="btn-nueva" class="btn btn-borde">Seguir comprando</button>
+                </div>
+                <div id="factura"></div>
+            </section>
+
+        </main>
+
+        <footer class="pie no-print">
+            © Tienda XP · Tecnología al mejor precio
+        </footer>
+    </div>
+
+    <div id="aviso" class="aviso no-print" role="status"></div>
+
+    <script src="validaciones.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
